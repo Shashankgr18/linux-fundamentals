@@ -51,3 +51,110 @@ Module 2: Users, Groups and File Permissions
 
 Author: Shashank GR
 
+
+---
+
+## Module 2: Linux Users, Groups and File Permissions
+
+### Objective
+Learn Linux user administration, group management,
+file permissions, ownership and employee offboarding.
+
+### 1. User Management
+
+| Command | Purpose |
+|---|---|
+| whoami | Check current username |
+| id | Display UID, GID and groups |
+| groups | Display group memberships |
+| cat /etc/passwd | List local user accounts |
+| grep '^shashank:' /etc/passwd | Find a specific user |
+| sudo adduser employee1 | Create a new user |
+| id employee1 | Verify user creation |
+| su - employee1 | Switch to another user |
+| exit | Return to the original user |
+
+### 2. Group Management
+
+- Created an IT support group.
+- Added employee1 to the group.
+- Verified group membership.
+
+Commands:
+
+    sudo groupadd it-support
+    sudo usermod -aG it-support employee1
+    id employee1
+
+### 3. File Permissions
+
+| Permission | Meaning | Value |
+|---|---|---|
+| r | Read | 4 |
+| w | Write | 2 |
+| x | Execute | 1 |
+| - | No permission | 0 |
+
+| Numeric Permission | Owner | Group | Others |
+|---|---|---|---|
+| 600 | rw- | --- | --- |
+| 640 | rw- | r-- | --- |
+| 660 | rw- | rw- | --- |
+| 644 | rw- | r-- | r-- |
+| 755 | rwx | r-x | r-x |
+
+Commands practiced:
+
+    touch confedential.txt
+    ls -l confedential.txt
+    chmod 600 confedential.txt
+    chmod 640 confedential.txt
+    chmod g+w confedential.txt
+    chmod g-w confedential.txt
+
+### 4. File Ownership
+
+Change group ownership:
+
+    chgrp it-support confedential.txt
+
+Change user ownership:
+
+    sudo chown shashank /home/employee1/confedential.txt
+
+Verify ownership:
+
+    sudo ls -l /home/employee1/confedential.txt
+
+### 5. Employee Offboarding
+
+Lock password authentication:
+
+    sudo passwd -l employee1
+
+Verify password status:
+
+    sudo passwd -S employee1
+
+Status indicators:
+
+- L: Password locked
+- P: Usable password
+- NP: No password
+
+Password locking does not necessarily block
+SSH key authentication or existing sessions.
+
+### Practical Achievements
+
+- Successfully created a Linux user.
+- Created and managed a security group.
+- Configured numeric and symbolic permissions.
+- Modified file and group ownership.
+- Troubleshot insufficient sudo privileges.
+- Simulated employee onboarding and offboarding.
+- Verified password locking.
+
+### Module Status
+
+Completed: December 18, 2026
