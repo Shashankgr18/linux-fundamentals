@@ -375,3 +375,62 @@ Observations:
 
 EOF
 
+cat >> README.MD <<'EOF'
+
+---
+
+## Module 5 - Linux Networking Fundamentals
+
+**Date:** 19 December 2026
+**Environment:** Ubuntu Server
+
+### Objective
+
+Understand Linux networking, IP addressing, DNS,
+network connectivity, ports and troubleshooting.
+
+### Practical Exercises
+
+| Command | Purpose | Result |
+|---|---|---|
+| `ip addr show` | Identify IP addresses | 10.0.2.15/24 |
+| `ip route` | Identify default gateway | 10.0.2.2 |
+| `ping -c 4 10.0.2.2` | Test gateway connectivity | 0% packet loss |
+| `ping -c 4 8.8.8.8` | Test external connectivity | 0% packet loss |
+| `ping -c 4 google.com` | Test DNS and connectivity | 0% packet loss |
+| `resolvectl status` | Identify DNS servers | 172.20.10.1 |
+| `sudo ss -tulnp` | Check listening ports | SSH and DNS verified |
+| `sudo ss -tnp state established` | Check active connections | SSH session verified |
+| `ip -s link show enp0s3` | Check interface statistics | Zero errors and drops |
+| `curl -I --max-time 15 https://www.google.com` | Test HTTPS connectivity | HTTP/2 200 |
+
+### Key Concepts Learned
+
+- IPv4 addressing and subnet masks
+- Loopback addresses and default gateways
+- DNS resolution
+- TCP and UDP ports
+- Listening and established connections
+- Network interface statistics
+- HTTP and HTTPS connectivity
+
+### Real-World Troubleshooting Approach
+
+1. Verify the network interface and IP address.
+2. Check the default gateway.
+3. Test gateway connectivity.
+4. Test external IP connectivity.
+5. Verify DNS resolution.
+6. Check service ports and active connections.
+7. Examine network errors and dropped packets.
+8. Verify application-level connectivity.
+
+### Outcome
+
+Successfully performed all 10 networking exercises
+and verified basic Linux network connectivity.
+
+**Module Status: Completed**
+
+EOF
+
