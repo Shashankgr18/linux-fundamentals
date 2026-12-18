@@ -326,3 +326,52 @@ Pending practice:
 - Service logs using journalctl
 
 
+cat >> README.MD <<'EOF'
+
+### Safe Process Termination
+
+Created a temporary background process:
+
+```bash
+sleep 600 &
+```
+
+Identified and verified the process (PID 5130):
+
+```bash
+ps -p 5130 -o pid,user,stat,cmd
+```
+
+Terminated the process using SIGTERM:
+
+```bash
+kill 5130
+```
+
+Verified successful termination:
+
+```bash
+ps -p 5130
+```
+
+Result: The test process was successfully terminated.
+
+### Service Log Analysis
+
+Viewed the latest 20 cron service log entries:
+
+```bash
+sudo journalctl -u cron -n 20 --no-pager
+```
+
+Observations:
+- Cron restarted successfully with PID 4654.
+- Cron stopped successfully.
+- Cron started again with PID 4751.
+- The EXTRA_OPTS warning did not prevent startup.
+- Learned to analyze service history and troubleshoot service issues.
+
+### Module 4 Status: Completed
+
+EOF
+
