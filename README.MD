@@ -158,3 +158,42 @@ SSH key authentication or existing sessions.
 ### Module Status
 
 Completed: December 18, 2026
+
+
+## Module 3 - Linux Package Management
+
+### Objective
+Understand how to manage software packages using APT in Ubuntu.
+
+### Commands Practiced
+
+| Command | Purpose |
+|---|---|
+| cat /etc/os-release | Check OS information |
+| sudo apt update | Refresh package lists |
+| apt list --upgradable | List available upgrades |
+| apt upgrade --simulate | Preview upgrades |
+| apt search htop | Search for a package |
+| apt policy tree | Check package status and version |
+| sudo apt install tree | Install a package |
+| tree --version | Check software version |
+| tree | Display directory hierarchy |
+| sudo apt remove tree | Uninstall a package |
+
+### Additional Concepts
+- apt upgrade: Upgrade installed packages.
+- apt remove: Remove software while retaining configuration files.
+- apt purge: Remove software and its system configuration files.
+- apt autoremove: Remove unnecessary dependencies.
+
+### Practical Results
+- Previewed 67 package upgrades without applying them.
+- Identified htop as an already installed package.
+- Installed tree version 2.3.1-1.
+- Successfully tested the tree command.
+- Uninstalled tree and verified its removal.
+
+### Status
+Module 3 completed successfully.
+
+
