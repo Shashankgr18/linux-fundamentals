@@ -197,3 +197,132 @@ Understand how to manage software packages using APT in Ubuntu.
 Module 3 completed successfully.
 
 
+
+---
+
+## Module 4 - Linux Process and Service Management
+
+### Objective
+
+Learn how to monitor Linux processes, identify resource
+utilization and manage system services using systemctl.
+
+### 1. View Running Processes
+
+Command:
+
+```bash
+ps aux
+```
+
+This command displays running processes, including their
+PID, CPU usage, memory usage and associated users.
+
+Processes identified:
+
+| Process | PID | Purpose |
+|---|---|---|
+| systemd | 1 | System and service management |
+| cron | 1005 | Scheduled task execution |
+| sshd | 1447 | Remote SSH connections |
+| bash | 1503 | Command-line shell |
+| snapd | 3270 | Snap package management |
+
+### 2. Real-Time Process Monitoring
+
+Command:
+
+```bash
+top
+```
+
+Observed the following parameters:
+
+- PID: Process Identification Number
+- %CPU: CPU utilization
+- %MEM: Memory utilization
+- TIME+: Total CPU time consumed
+- COMMAND: Process or program name
+
+Pressed q to exit the monitoring screen.
+
+### 3. Check Service Status
+
+```bash
+systemctl status cron
+```
+
+Result: Active (running)
+
+### 4. Restart a Service
+
+```bash
+sudo systemctl restart cron
+```
+
+Verified the service using:
+
+```bash
+systemctl status cron --no-pager
+```
+
+Result:
+
+- Previous PID: 1005
+- New PID: 4654
+- Status: Active (running)
+
+The cron service restarted successfully.
+
+### 5. Stop a Service
+
+```bash
+sudo systemctl stop cron
+```
+
+Verified using:
+
+```bash
+systemctl status cron --no-pager
+```
+
+Result: Inactive (dead)
+
+The cron service stopped successfully.
+
+### 6. Start a Service
+
+```bash
+sudo systemctl start cron
+```
+
+Result: Active (running)
+
+The cron service was restored successfully.
+
+### Real-World Applications
+
+- Troubleshooting high CPU and memory utilization.
+- Identifying running applications and processes.
+- Restarting services during troubleshooting.
+- Verifying service availability.
+- Managing background services on Linux servers.
+
+### Skills Acquired
+
+- Linux process monitoring
+- CPU and memory utilization monitoring
+- Process identification
+- Systemctl service management
+- Service status verification
+- Starting, stopping and restarting services
+
+### Practical Status
+
+Process monitoring and basic service management completed.
+
+Pending practice:
+- Process termination using kill
+- Service logs using journalctl
+
+
